@@ -54,7 +54,9 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     strategy: 'jwt',
     maxAge: 24 * 60 * 60, // 会话的过期时间，单位为秒，这里设置为24小时
   },
-  secret: process.env.SECRET || '00Fv/YUm0enwy04IgP4KoNOWLODe2iJ1tvBzr+4kEZ8=', // 替换为你的安全密钥
+  // 安全：不再内置公开的兜底密钥。必须在部署环境（Cloudflare Pages → 设置 → 环境变量/机密）里配置 SECRET；
+  // 缺失时 Auth.js 会报 MissingSecret 并拒绝签发/校验会话（fail-closed），不会退回到弱密钥。
+  secret: process.env.SECRET,
   callbacks: {
     async jwt({ token, user }) {
       if (user) {

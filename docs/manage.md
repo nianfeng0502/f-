@@ -49,6 +49,7 @@ CREATE TABLE IF NOT EXISTS imginfo (
 |PROXYALLIMG  | 反向代理所有图片（默认为false）| boolean |
 |BASIC_USER   | <后台管理页面登录用户名称>| string |
 |BASIC_PASS   | <后台管理页面登录用户密码>| string |
+|SECRET       | <会话签名密钥（必填，随机长字符串，例如 `openssl rand -base64 32`）>| string |
 |ENABLE_AUTH_API   | 是否开启tg channel访客验证 （默认为false）| boolean |
 |REGULAR_PASS | <普通用户 （tg channel访客验证）>| string |
 |REGULAR_PASS   | <普通用户密码>| string |
